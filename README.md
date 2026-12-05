@@ -11,6 +11,35 @@
 
 ---
 
+## ⚠️ 先看这段：不要直接 `curl | bash`
+
+本脚本以 **root** 身份改二进制、写授权文件、换证书。`curl | bash` 等于把整台机器的控制权交给远端内容，中间被人换过一次你也看不出来。**推荐先下载、核对哈希、再执行**：
+
+```bash
+# 1. 下载
+curl -fsSL https://raw.githubusercontent.com/Dhcp1003/btwaf/main/btwaf.sh -o btwaf.sh
+
+# 2. 核对哈希（必须完全一致）
+sha256sum btwaf.sh
+# 8d8ed711de11443b8b7d1f8a1c9c2c7cbe3de2cff2c0958c1fdbe1f36b026596
+
+# 3. 只读试跑，确认能识别版本和架构
+bash btwaf.sh verify
+
+# 4. 正式执行
+bash btwaf.sh
+```
+
+实在要图省事，也请至少用固定 tag 的地址，别用会变的 `main`：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Dhcp1003/btwaf/v1/btwaf.sh | bash
+```
+
+哈希对不上就 **别执行**，先查是谁改的。
+
+---
+
 ## 快速使用
 
 ```bash
