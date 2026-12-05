@@ -17,7 +17,7 @@
 
 ```bash
 # 1. 下载
-curl -fsSL https://raw.githubusercontent.com/Dhcp1003/btwaf/main/btwaf.sh -o btwaf.sh
+curl -fsSL https://raw.githubusercontent.com/Dhcp1003/btwaf/v1/btwaf.sh -o btwaf.sh
 
 # 2. 核对哈希（必须完全一致）
 sha256sum btwaf.sh
@@ -30,26 +30,26 @@ bash btwaf.sh verify
 bash btwaf.sh
 ```
 
-实在要图省事，也请至少用固定 tag 的地址，别用会变的 `main`：
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Dhcp1003/btwaf/v1/btwaf.sh | bash
-```
+上面的地址用的是固定 tag `v1`，指向发布时的快照，不会随仓库后续提交变化。
+要图省事直接 `curl | bash` 也行，但至少用这种带 tag 的地址，别用会变的 `main`。
 
 哈希对不上就 **别执行**，先查是谁改的。
+
+> 脚本有更新时会打新 tag（`v1.1`、`v2`…），届时把地址里的 `v1` 换掉即可；
+> `v1` 本身永远指向发布那一刻的内容。
 
 ---
 
 ## 快速使用
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Dhcp1003/btwaf/main/btwaf.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Dhcp1003/btwaf/v1/btwaf.sh | bash
 ```
 
 拉不动就用镜像：
 
 ```bash
-curl -fsSL https://cdn.jsdelivr.net/gh/Dhcp1003/btwaf@main/btwaf.sh | bash
+curl -fsSL https://cdn.jsdelivr.net/gh/Dhcp1003/btwaf@v1/btwaf.sh | bash
 ```
 
 没装过 WAF 时脚本会先跑官方安装（约 6 分钟，自动装 docker），装完继续注入。全程无交互。
