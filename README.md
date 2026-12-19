@@ -21,7 +21,7 @@ curl -fsSL https://raw.githubusercontent.com/Dhcp1003/btwaf/v1/btwaf.sh -o btwaf
 
 # 2. 核对哈希（必须完全一致）
 sha256sum btwaf.sh
-# 8d8ed711de11443b8b7d1f8a1c9c2c7cbe3de2cff2c0958c1fdbe1f36b026596
+# f1db747bd3a66daf42b72c82b89f490638690f21d56b68c3416894279716bbc7
 
 # 3. 只读试跑，确认能识别版本和架构
 bash btwaf.sh verify
@@ -132,19 +132,20 @@ base64(RSA 签名).base64(...).base64(...).base64(AES 密文)
   "end_time": 2427212551,
   "auth": {
     "menu": [], "pages": [], "apis": [], "site_map": {},
-    "extra": {"type": 2, "site": 1, "smart_cc": 1, "location": 1}
+    "extra": {"type": 3, "site": 1, "smart_cc": 1, "location": 1}
   }
 }
 ```
 
-- `extra.type`：`1` = 旗舰，`2`/`3` = 企业版，其它 = 专业版
-- `extra.location` = 地区限制开关，`smart_cc` = 智能 CC
+- `extra.type`：前端判定 `0` = 免费，`1`/`2` = 旗舰，`3` = 企业版（ltd），其它 = 专业版
+- `extra.location` = 地区限制开关，`smart_cc` = 智能 CC，`site` = 站点数开关
+- 当前脚本写的是 `type: 3`
 - 写成 `auth_info: {...}` 嵌套的话只有 `server_id` 能进去，其余全丢
 
-`console/data/.userinfo` —— 已绑定账号的展示数据，空了就会弹「绑定宝塔账号」：
+`console/data/.userinfo` —— 已绑定账号的展示数据，空了就会弹「绑定宝塔账号」。注意 **`uid` 必须是数字（int）**，写成字符串会让绑定接口报 `cannot unmarshal string into Go struct field BtAccountInfo.uid of type int`：
 
 ```json
-{"ip": "127.0.0.1", "username": "13800138000", "phone": "13800138000", "uid": "100001"}
+{"ip": "127.0.0.1", "username": "13800138000", "phone": "13800138000", "uid": 100001}
 ```
 
 ---

@@ -260,14 +260,14 @@ def do_license(server_id="LOCAL"):
         "uid": "100001", "phone": "13800138000", "auth_id": "FAKEAUTH0001",
         "begin_time": now, "end_time": end, "expire": end,
         "auth": {"menu": [], "pages": [], "apis": [], "site_map": {},
-                 "extra": {"type": 2, "site": 1, "smart_cc": 1, "location": 1}},
+                 "extra": {"type": 3, "site": 1, "smart_cc": 1, "location": 1}},
     }
     open(LIC, "w").write(json.dumps(lic, ensure_ascii=False, separators=(",", ":")))
     os.chmod(LIC, 0o600)
     open(UI, "w").write(json.dumps({"ip": "127.0.0.1", "username": "13800138000",
-                                    "phone": "13800138000", "uid": "100001"}))
+                                    "phone": "13800138000", "uid": 100001}))
     os.chmod(UI, 0o600)
-    print("[*] 授权文件 + 账号文件已写入（product=ltd, location=1）")
+    print("[*] 授权文件 + 账号文件已写入（product=ltd, type=3, location=1）")
 
 
 def do_certs():
@@ -335,7 +335,7 @@ def do_status():
     print("  smart_cc     : %s" % ex.get("smart_cc"))
     print("  end_time     : %s" % res.get("end_time"))
     print("  server_id    : %s" % res.get("server_id"))
-    ok = res.get("product") == "ltd" and ex.get("type") in (2, 3) and ex.get("location") == 1
+    ok = res.get("product") == "ltd" and ex.get("type") == 3 and ex.get("location") == 1
     print("\n%s" % ("\033[32m[✓] 企业版 + 地区限制 已生效\033[0m" if ok
                     else "\033[31m[×] 授权未生效，检查上面的 product/type/location\033[0m"))
     return ok
